@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connectly | Contact Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <a href="#" class="brand">◈ Connectly</a>
+
+  <p class="side-label">WORKSPACE</p>
+  <a href="#" class="side-link active">▦ Contacts</a>
+  <a href="#" class="side-link">☆ Favorites</a>
+
+  <div class="sidebar-bottom">
+    <div class="profile-avatar">U</div>
+    <div>
+      <strong>My Workspace</strong>
+      <p>Personal Account</p>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">CONTACT MANAGEMENT</p>
+      <h1>My Contacts</h1>
+    </div>
+    <div class="top-actions">
+      <button id="importBtn" class="secondary-btn">↑ Import JSON</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <button id="exportBtn" class="secondary-btn">↓ Export</button>
+      <button id="addBtn" class="primary-btn">+ Add Contact</button>
+    </div>
+  </header>
+
+  <section class="stats">
+    <article class="stat-card">
+      <span>Total Contacts</span>
+      <h2 id="totalCount">0</h2>
+      <p>All saved records</p>
+    </article>
+    <article class="stat-card">
+      <span>Favorites</span>
+      <h2 id="favoriteCount">0</h2>
+      <p>Important contacts</p>
+    </article>
+    <article class="stat-card">
+      <span>Companies</span>
+      <h2 id="companyCount">0</h2>
+      <p>Unique organizations</p>
+    </article>
+  </section>
+
+  <section class="contact-section">
+    <div class="toolbar">
+      <input id="searchInput" placeholder="⌕ Search name, email or company...">
+      <select id="filterSelect">
+        <option value="all">All Contacts</option>
+        <option value="favorites">Favorites</option>
+        <option value="recent">Recently Added</option>
+      </select>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>CONTACT</th>
+            <th>COMPANY</th>
+            <th>PHONE</th>
+            <th>EMAIL</th>
+            <th>TYPE</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="contactList"></tbody>
+      </table>
+      <div id="emptyState">
+        <div>📇</div>
+        <h3>No contacts found</h3>
+        <p>Add a contact or change your search.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="contactModal" aria-hidden="true">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div>
+        <p class="eyebrow">CONTACT DETAILS</p>
+        <h2 id="modalTitle">Add New Contact</h2>
+      </div>
+      <button id="closeModal" class="close-btn">×</button>
+    </div>
+
+    <form id="contactForm">
+      <input type="hidden" id="contactId">
+
+      <label>Full Name *</label>
+      <input id="name" required placeholder="Enter full name">
+
+      <label>Email Address *</label>
+      <input id="email" type="email" required placeholder="example@email.com">
+
+      <label>Phone Number</label>
+      <input id="phone" type="tel" placeholder="+91 9876543210">
+
+      <label>Company</label>
+      <input id="company" placeholder="Company name">
+
+      <label>Contact Type</label>
+      <select id="type">
+        <option>Personal</option>
+        <option>Professional</option>
+        <option>Client</option>
+        <option>Other</option>
+      </select>
+
+      <label>Notes</label>
+      <textarea id="notes" placeholder="Additional information..."></textarea>
+
+      <label class="favorite-label">
+        <input type="checkbox" id="favorite"> Mark as favorite
+      </label>
+
+      <button type="submit" class="primary-btn full-btn">Save Contact</button>
+      <p id="formError" role="alert"></p>
+    </form>
+  </div>
+</div>
+
+<footer>Connectly © 2026 | Your contacts, organized.</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
